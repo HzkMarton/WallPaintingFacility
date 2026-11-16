@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="WallPaintingAPI/WallPaintingAPI.csproj" />
+  <Project Path="WallPaintingFacility/WallPaintingFacility.csproj" />
+</Solution>
