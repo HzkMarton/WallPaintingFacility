@@ -12,6 +12,7 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
+using WallPaintingFacility.Models;
 
 namespace WallPaintingFacility
 {
@@ -20,9 +21,45 @@ namespace WallPaintingFacility
     /// </summary>
     public partial class MainWindow : Window
     {
+        private Sponge sponge;
+        private Level chosen;
         public MainWindow()
         {
             InitializeComponent();
+            Assets.Initialize();
+            RenderOptions.SetBitmapScalingMode(GameCanvas, BitmapScalingMode.NearestNeighbor);
+            GameCanvas.Background = new ImageBrush(new BitmapImage(new Uri("Assets/Images/background.jpg", UriKind.Relative)));
+            chosen = Level.Load("Assets/Levels/level1.json");
+            chosen.TileX = chosen.Blocks[0].Length;
+            chosen.TileY = chosen.Blocks.Length;
+            foreach (var rect in chosen.Paint())
+            {
+                GameCanvas.Children.Add(rect);
+            }
+            sponge = new Sponge();
+            GameCanvas.Children.Add(sponge.Texture);
+        }
+
+        private void Window_KeyDown(object sender, KeyEventArgs e)
+        {
+            if (sponge.isMoving) return;
+            switch (e.Key)
+            {
+                case Key.Left:
+                    sponge.MoveLeft(chosen, GameCanvas);
+                    break;
+                case Key.Right:
+                    sponge.MoveRight(chosen, GameCanvas);
+                    break;
+                case Key.Up:
+                    sponge.MoveUp(chosen, GameCanvas);
+                    break;
+                case Key.Down:
+                    sponge.MoveDown(chosen, GameCanvas);
+                    break;
+            }
+            
+            
         }
     }
 }
