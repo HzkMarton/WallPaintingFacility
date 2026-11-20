@@ -1,4 +1,4 @@
 <Solution>
   <Project Path="WallPaintingAPI/WallPaintingAPI.csproj" />
-  <Project Path="WallPaintingFacility/WallPaintingFacility.csproj" />
+  <Project Path="WallPaintingFacility/WallPaintingFacility.csproj" Id="e12389c8-ec04-46bb-b4cc-e5e67dd84216" />
 </Solution>

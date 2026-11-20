@@ -12,6 +12,7 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
+using WallPaintingFacility.Models;
 
 namespace WallPaintingFacility
 {
@@ -23,6 +24,11 @@ namespace WallPaintingFacility
         public MainWindow()
         {
             InitializeComponent();
+            Level chosen = Level.Load("Assets/Levels/level1.json");
+            foreach (var rect in chosen.Paint())
+            {
+                GameCanvas.Children.Add(rect);
+            }
         }
     }
 }

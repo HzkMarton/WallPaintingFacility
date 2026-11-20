@@ -7,6 +7,6 @@
         mc:Ignorable="d"
         Title="W.P.F. - Wall Painter Facility" Height="450" Width="800">
     <Grid>
-        
+        <Canvas x:Name="GameCanvas"></Canvas>
     </Grid>
 </Window>

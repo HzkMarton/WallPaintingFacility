@@ -1,0 +1,10 @@
+﻿{
+  "Id": 0,
+  "Name": "Penthouse",
+  "Description": "Kezd\u0151 p\u00E1lya",
+  "Blocks": [
+    [ 1, 1, 2 ],
+    [ 1, 1, 2 ],
+    [ 1, 1, 2 ]
+  ]
+}
