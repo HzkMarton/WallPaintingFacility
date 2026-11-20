@@ -7,16 +7,20 @@ using System.IO;
 using System.Text.Json;
 using System.Windows.Shapes;
 using System.Windows.Controls;
+using System.Windows.Media.Imaging;
+using System.Windows.Media;
 
 namespace WallPaintingFacility.Models
 {
     internal class Level
     {
-        static int BlockSize = 100;
         public int Id { get; set; }
         public string Name { get; set; }
         public string Description { get; set; }
         public int[][] Blocks { get; set; } 
+        public int TileX { get; set; }
+        public int TileY { get; set; }
+
 
         public static Level Load(string path)
         {
@@ -30,11 +34,15 @@ namespace WallPaintingFacility.Models
                 for (int j = 0; j < Blocks[i].Length; j++)
                 {
                     Rectangle rect = new Rectangle();
-                    rect.Width = BlockSize;
-                    rect.Height = BlockSize;
-                    rect.Fill = System.Windows.Media.Brushes.Black;
-                    Canvas.SetLeft(rect, j * BlockSize);
-                    Canvas.SetTop(rect, i * BlockSize);
+                    rect.Width = Assets.Size;
+                    rect.Height = Assets.Size;
+                    rect.Fill = new ImageBrush(Assets.Textures[Blocks[i][j]])
+                    {
+                        Stretch = Stretch.Fill,
+                        
+                    };
+                    Canvas.SetLeft(rect, j * Assets.Size);
+                    Canvas.SetTop(rect, i * Assets.Size);
                     rects.Add(rect);
                 }
             }
