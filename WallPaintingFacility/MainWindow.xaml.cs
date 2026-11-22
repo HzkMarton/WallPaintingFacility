@@ -23,6 +23,7 @@ namespace WallPaintingFacility
             menu.ExitRequested += (sender, e) => Close();
             menu.AccountRequested += (sender, e) => ShowAccountPanel();
             MainContent.Content = menu;
+            
         }
         private void ShowAccountPanel()
         {
@@ -60,14 +61,8 @@ namespace WallPaintingFacility
             GameCanvas.Visibility = Visibility.Visible;
 
             GameCanvas.Children.Clear();
-
-            RenderOptions.SetBitmapScalingMode(
-                GameCanvas,
-                BitmapScalingMode.NearestNeighbor);
-
-            GameCanvas.Background = new ImageBrush(
-                new BitmapImage(
-                    new Uri("Assets/Images/background.jpg", UriKind.Relative)));
+            RenderOptions.SetBitmapScalingMode(GameCanvas, BitmapScalingMode.NearestNeighbor);
+            this.Background = new ImageBrush(new BitmapImage(new Uri("Assets/Images/background.jpg", UriKind.Relative)));
 
             chosen = Level.Load("Assets/Levels/level1.json");
 
@@ -106,6 +101,12 @@ namespace WallPaintingFacility
             }
 
 
+        }
+
+        private void Window_Loaded(object sender, RoutedEventArgs e)
+        {
+            var dpi = VisualTreeHelper.GetDpi(this);
+            GameCanvas.LayoutTransform = new ScaleTransform(2.0 / dpi.DpiScaleX, 2.0 / dpi.DpiScaleY);
         }
     }
 }

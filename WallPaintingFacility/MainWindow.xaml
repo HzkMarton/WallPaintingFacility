@@ -5,12 +5,13 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:WallPaintingFacility"
         mc:Ignorable="d"
-        Title="W.P.F. - Wall Painter Facility" Height="450" Width="800" KeyDown="Window_KeyDown">
+        Title="W.P.F. - Wall Painter Facility" Height="450" Width="800" KeyDown="Window_KeyDown" UseLayoutRounding="True" Loaded="Window_Loaded">
     <Grid>
-        <Canvas x:Name="GameCanvas" Visibility="Collapsed"/>
+        <Canvas x:Name="GameCanvas" UseLayoutRounding="True"
+        SnapsToDevicePixels="True"
+        RenderOptions.BitmapScalingMode="NearestNeighbor" Visibility="Collapsed"></Canvas>
         <ContentControl x:Name="MainContent"
                     HorizontalContentAlignment="Stretch"
                     VerticalContentAlignment="Stretch" />
-        
     </Grid>
 </Window>

@@ -36,6 +36,7 @@ namespace WallPaintingFacility.Models
                     Rectangle rect = new Rectangle();
                     rect.Width = Assets.Size;
                     rect.Height = Assets.Size;
+                    rect.SnapsToDevicePixels = true;
                     rect.Fill = new ImageBrush(Assets.Textures[Blocks[i][j]])
                     {
                         Stretch = Stretch.Fill,
