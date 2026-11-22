@@ -7,6 +7,83 @@
              mc:Ignorable="d" 
              d:DesignHeight="450" d:DesignWidth="800">
     <Grid>
-            
-    </Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="40" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <!-- Left: main menu -->
+            <StackPanel Grid.Column="0"
+                    VerticalAlignment="Center"
+                    HorizontalAlignment="Stretch"
+                    MaxWidth="280">
+
+                <StackPanel.Resources>
+                    <Style TargetType="Button">
+                        <Setter Property="FontSize" Value="36" />
+                        <Setter Property="Height" Value="75" />
+                        <Setter Property="Margin" Value="0,0,0,24" />
+                    </Style>
+                </StackPanel.Resources>
+
+                <Button Content="Play" Click="Play_Click" />
+                <Button Content="Credits" />    
+                <Button Content="Exit" Click="Exit_Click" />
+            </StackPanel>
+
+            <!-- Right: account and avatar -->
+            <Grid Grid.Column="2"
+              MaxWidth="280">
+
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+
+                <Button Grid.Row="0"
+                    Content="Login"
+                    FontSize="36"
+                    Padding="12,4"
+                    Margin="0,0,0,16" 
+                    Click="Login_Click"/>
+
+                <Border Grid.Row="1"
+                    BorderBrush="Black"
+                    BorderThickness="2">
+                    <Grid>
+                        <!-- Set Source to your avatar image -->
+                        <Image x:Name="AvatarImage"
+                           Stretch="Uniform"
+                           Margin="8" />
+
+                        <!-- Remove this when displaying an image -->
+                        <TextBlock Text="AVATAR"
+                               FontSize="32"
+                               HorizontalAlignment="Center"
+                               VerticalAlignment="Center" />
+                    </Grid>
+                </Border>
+
+                <StackPanel Grid.Row="2"
+                        Orientation="Horizontal"
+                        HorizontalAlignment="Center"
+                        Margin="0,20,0,0">
+
+                    <StackPanel.Resources>
+                        <Style TargetType="Button">
+                            <Setter Property="Width" Value="55" />
+                            <Setter Property="Height" Value="50" />
+                            <Setter Property="FontSize" Value="24" />
+                            <Setter Property="Margin" Value="6,0" />
+                        </Style>
+                    </StackPanel.Resources>
+
+                    <Button Content="◀"/>
+                    <Button Content="⚄"/>
+                    <Button Content="▶"/>
+                </StackPanel>
+            </Grid>
+        </Grid>
 </UserControl>
