@@ -20,9 +20,26 @@ namespace WallPaintingFacility
     /// </summary>
     public partial class MainMenu : UserControl
     {
+        public event EventHandler PlayRequested;
+        public event EventHandler ExitRequested;
+        public event EventHandler AccountRequested;
+        
         public MainMenu()
         {
             InitializeComponent();
+
+        }
+        private void Play_Click(object sender, RoutedEventArgs e)
+        {
+            PlayRequested?.Invoke(this, EventArgs.Empty);
+        }
+        private void Exit_Click(object sender, RoutedEventArgs e)
+        {
+            ExitRequested?.Invoke(this, EventArgs.Empty);
+        }
+        private void Login_Click(object sender, RoutedEventArgs e)
+        {
+            AccountRequested?.Invoke(this, EventArgs.Empty);
         }
     }
 }
