@@ -59,5 +59,13 @@ namespace WallPaintingFacility
 
             SignUpRequested?.Invoke(this, EventArgs.Empty);
         }
+            private void PasswordInput_PasswordChanged(object sender,RoutedEventArgs e)
+        {
+            var input = (PasswordBox)sender;
+
+            input.Tag = input.Password.Length == 0
+                ? "Jelszó"
+                : null;
+        }
     }
 }
