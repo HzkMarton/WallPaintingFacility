@@ -21,7 +21,7 @@ namespace WallPaintingFacility.Models
 
         public Sponge()
         {
-            this.X = 0;
+            this.X = 1;
             this.Y = 1;
             this.isMoving = false;
             this.Texture = new Rectangle();
@@ -29,7 +29,7 @@ namespace WallPaintingFacility.Models
             this.Texture.Width = 32;
             Canvas.SetTop(this.Texture, Y*32);
             Canvas.SetLeft(this.Texture, X*32);
-            var cropped = new CroppedBitmap(Assets.SpriteSheet, new System.Windows.Int32Rect(0, 96, 32, 32));
+            var cropped = new CroppedBitmap(Assets.SpriteSheet, new System.Windows.Int32Rect(96, 96, 32, 32));
             this.Texture.Fill = new ImageBrush(cropped)
             {
                 Stretch = Stretch.Fill,
@@ -88,7 +88,7 @@ namespace WallPaintingFacility.Models
         }
         private void PaintRect(Level level, Canvas gameCanvas)
         {
-            int ChildToPaint = Y * level.TileY + X;
+            int ChildToPaint = Y * level.TileX + X;
             Rectangle r = gameCanvas.Children[ChildToPaint] as Rectangle;
             r.Fill = Brushes.Red;
         }

@@ -28,7 +28,7 @@ namespace WallPaintingFacility
             InitializeComponent();
             Assets.Initialize();
             RenderOptions.SetBitmapScalingMode(GameCanvas, BitmapScalingMode.NearestNeighbor);
-            GameCanvas.Background = new ImageBrush(new BitmapImage(new Uri("Assets/Images/background.jpg", UriKind.Relative)));
+            this.Background = new ImageBrush(new BitmapImage(new Uri("Assets/Images/background.jpg", UriKind.Relative)));
             chosen = Level.Load("Assets/Levels/level1.json");
             chosen.TileX = chosen.Blocks[0].Length;
             chosen.TileY = chosen.Blocks.Length;
@@ -60,6 +60,12 @@ namespace WallPaintingFacility
             }
             
             
+        }
+
+        private void Window_Loaded(object sender, RoutedEventArgs e)
+        {
+            var dpi = VisualTreeHelper.GetDpi(this);
+            GameCanvas.LayoutTransform = new ScaleTransform(2.0 / dpi.DpiScaleX, 2.0 / dpi.DpiScaleY);
         }
     }
 }
