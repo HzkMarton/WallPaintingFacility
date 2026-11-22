@@ -1,0 +1,92 @@
+﻿<UserControl x:Class="WallPaintingFacility.AccountPanel"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             mc:Ignorable="d"
+             d:DesignHeight="450"
+             d:DesignWidth="400">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <!-- Switch buttons -->
+        <StackPanel Orientation="Horizontal"
+                    HorizontalAlignment="Center"
+                    Margin="0,0,0,20">
+
+            <Button Content="Login"
+                    Width="120"
+                    Height="45"
+                    FontSize="20"
+                    Margin="0,0,10,0"
+                    Click="ShowLogin_Click" />
+
+            <Button Content="Sign Up"
+                    Width="120"
+                    Height="45"
+                    FontSize="20"
+                    Click="ShowSignUp_Click" />
+        </StackPanel>
+
+        <!-- LOGIN FORM -->
+        <StackPanel x:Name="LoginPanel"
+                    Grid.Row="1"
+                    Width="300"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center">
+
+            <TextBlock Text="Login"
+                       FontSize="32"
+                       FontWeight="Bold"
+                       Margin="0,0,0,20" />
+
+            <TextBox x:Name="LoginNameBox"
+                     Height="40"
+                     FontSize="18"
+                     Margin="0,0,0,12" />
+
+            <PasswordBox x:Name="LoginPasswordBox"
+                         Height="40"
+                         FontSize="18"
+                         Margin="0,0,0,20" />
+
+            <Button Content="Login"
+                    Height="50"
+                    FontSize="22"
+                    Click="Login_Click" />
+        </StackPanel>
+
+        <!-- SIGN UP FORM -->
+        <StackPanel x:Name="SignUpPanel"
+                    Grid.Row="1"
+                    Width="300"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center"
+                    Visibility="Collapsed">
+
+            <TextBlock Text="Sign Up"
+                       FontSize="32"
+                       FontWeight="Bold"
+                       Margin="0,0,0,20" />
+
+            <TextBox x:Name="SignUpNameBox"
+                     Height="40"
+                     FontSize="18"
+                     Margin="0,0,0,12" />
+
+            <PasswordBox x:Name="SignUpPasswordBox"
+                         Height="40"
+                         FontSize="18"
+                         Margin="0,0,0,20" />
+
+            <Button Content="Sign Up"
+                    Height="50"
+                    FontSize="22"
+                    Click="SignUp_Click" />
+        </StackPanel>
+    </Grid>
+</UserControl>
