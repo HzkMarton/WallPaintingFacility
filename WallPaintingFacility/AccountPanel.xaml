@@ -150,7 +150,7 @@
 
             <Style.Triggers>
                 <Trigger Property="Text" Value="">
-                    <Setter Property="Tag" Value="Felhasználónév"/>
+                    <Setter Property="Tag" Value="Username"/>
                 </Trigger>
             </Style.Triggers>
         </Style>
@@ -159,7 +159,7 @@
        BasedOn="{StaticResource WesternInput}">
             <Setter Property="CaretBrush" Value="#FFF0CE"/>
             <Setter Property="SelectionBrush" Value="#805D35"/>
-            <Setter Property="Tag" Value="Jelszó"/>
+            <Setter Property="Tag" Value="Password"/>
             <EventSetter Event="PasswordChanged"
                  Handler="PasswordInput_PasswordChanged"/>
         </Style>
@@ -177,6 +177,16 @@
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
+
+        <Button Grid.Row="0"
+                Content="Back"
+                Width="100"
+                Height="45"
+                FontSize="20"
+                HorizontalAlignment="Left"
+                VerticalAlignment="Top"
+                Click="Back_Click"
+                Margin="10,0,0,0" />
 
         <!-- Switch buttons -->
         <StackPanel Orientation="Horizontal"

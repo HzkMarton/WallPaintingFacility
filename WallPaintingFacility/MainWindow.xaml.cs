@@ -29,15 +29,9 @@ namespace WallPaintingFacility
         {
             var accountPanel = new AccountPanel();
 
-            accountPanel.LoginRequested += (sender, e) =>
-            {
-                ShowMainMenu();
-            };
-
-            accountPanel.SignUpRequested += (sender, e) =>
-            {
-                ShowMainMenu();
-            };
+            accountPanel.LoginRequested += (sender, e) => ShowMainMenu();
+            accountPanel.SignUpRequested += (sender, e) => ShowMainMenu();
+            accountPanel.BackRequested += (sender, e) => ShowMainMenu();
 
             MainContent.Content = accountPanel;
             MainContent.Visibility = Visibility.Visible;
@@ -48,12 +42,14 @@ namespace WallPaintingFacility
         {
             var menu = new MainMenu();
             menu.PlayRequested += (sender, e) => StartGame();
+            menu.ExitRequested += (sender, e) => Close();
             menu.AccountRequested += (sender, e) => ShowAccountPanel();
 
             MainContent.Content = menu;
             MainContent.Visibility = Visibility.Visible;
             GameCanvas.Visibility = Visibility.Collapsed;
         }
+
         private void StartGame()
         {
             MainContent.Content = null;

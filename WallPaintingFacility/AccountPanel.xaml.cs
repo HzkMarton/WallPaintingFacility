@@ -6,6 +6,7 @@ namespace WallPaintingFacility
 {
     public partial class AccountPanel : UserControl
     {
+        public event EventHandler BackRequested;
         public event EventHandler LoginRequested;
         public event EventHandler SignUpRequested;
 
@@ -26,6 +27,11 @@ namespace WallPaintingFacility
             SignUpPanel.Visibility = Visibility.Visible;
         }
 
+        private void Back_Click(object sender, RoutedEventArgs e)
+        {
+            BackRequested?.Invoke(this, EventArgs.Empty);
+        }
+
         private void Login_Click(object sender, RoutedEventArgs e)
         {
             string name = LoginNameBox.Text;
@@ -37,8 +43,6 @@ namespace WallPaintingFacility
                 MessageBox.Show("Please enter your name and password.");
                 return;
             }
-
-            // TODO: check the user in your database or saved accounts
 
             LoginRequested?.Invoke(this, EventArgs.Empty);
         }
@@ -55,8 +59,6 @@ namespace WallPaintingFacility
                 return;
             }
 
-            // TODO: save the new account
-
             SignUpRequested?.Invoke(this, EventArgs.Empty);
         }
             private void PasswordInput_PasswordChanged(object sender,RoutedEventArgs e)
@@ -64,7 +66,7 @@ namespace WallPaintingFacility
             var input = (PasswordBox)sender;
 
             input.Tag = input.Password.Length == 0
-                ? "Jelszó"
+                ? "Password"
                 : null;
         }
     }

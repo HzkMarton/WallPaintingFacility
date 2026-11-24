@@ -81,7 +81,7 @@
                 <ColumnDefinition Width="*" />
             </Grid.ColumnDefinitions>
 
-            <!-- Left: main menu -->
+            <!-- Left -->
             <StackPanel Grid.Column="0"
                     VerticalAlignment="Center"
                     HorizontalAlignment="Stretch"
@@ -100,7 +100,7 @@
                 <Button Content="Exit" Click="Exit_Click" />
             </StackPanel>
 
-            <!-- Right: account and avatar -->
+            <!-- Right -->
             <Grid Grid.Column="2"
               MaxWidth="280">
 
