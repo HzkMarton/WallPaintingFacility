@@ -22,6 +22,7 @@ namespace WallPaintingFacility
             menu.PlayRequested += (sender, e) => StartGame();
             menu.ExitRequested += (sender, e) => Close();
             menu.AccountRequested += (sender, e) => ShowAccountPanel();
+            menu.SignOutRequested += (sender, e) => ShowMainMenu();
             MainContent.Content = menu;
             
         }
@@ -44,6 +45,11 @@ namespace WallPaintingFacility
             menu.PlayRequested += (sender, e) => StartGame();
             menu.ExitRequested += (sender, e) => Close();
             menu.AccountRequested += (sender, e) => ShowAccountPanel();
+            menu.SignOutRequested += (sender, e) =>
+            {
+                PlayerSession.SignOut();
+                ShowMainMenu();
+            };
 
             MainContent.Content = menu;
             MainContent.Visibility = Visibility.Visible;

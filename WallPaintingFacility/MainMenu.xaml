@@ -75,7 +75,10 @@
            BasedOn="{StaticResource WesternButtonStyle}"/>
     </UserControl.Resources>
     <Grid>
-            <Grid.ColumnDefinitions>
+        <Grid.Background>
+            <ImageBrush Stretch="UniformToFill" ImageSource="/Assets/Images/MainMenuBG.jpg"/>
+        </Grid.Background>
+        <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="*" />
                 <ColumnDefinition Width="40" />
                 <ColumnDefinition Width="*" />
@@ -101,57 +104,105 @@
             </StackPanel>
 
             <!-- Right -->
-            <Grid Grid.Column="2"
+        <Grid Grid.Column="2"
               MaxWidth="280">
 
-                <Grid.RowDefinitions>
-                    <RowDefinition Height="Auto" />
-                    <RowDefinition Height="*" />
-                    <RowDefinition Height="Auto" />
-                </Grid.RowDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
 
-                <Button Grid.Row="0"
-                    Content="Login"
-                    FontSize="36"
-                    Padding="12,4"
-                    Margin="0,0,0,16" 
-                    Click="Login_Click"/>
-
-                <Border Grid.Row="1"
-                    BorderBrush="Black"
-                    BorderThickness="2">
-                    <Grid>
-                        <!-- Set Source to your avatar image -->
-                        <Image x:Name="AvatarImage"
-                           Stretch="Uniform"
-                           Margin="8" />
-
-                        <!-- Remove this when displaying an image -->
-                        <TextBlock Text="AVATAR"
-                               FontSize="32"
-                               HorizontalAlignment="Center"
-                               VerticalAlignment="Center" />
-                    </Grid>
-                </Border>
-
-                <StackPanel Grid.Row="2"
+            <StackPanel Grid.Row="0"
                         Orientation="Horizontal"
                         HorizontalAlignment="Center"
-                        Margin="0,20,0,0">
+                        Margin="0,0,0,16">
 
-                    <StackPanel.Resources>
+                <!-- Username / Login -->
+                <Button x:Name="AccountButton"
+                        Content="Login"
+                        FontSize="24"
+                        Height="56"
+                        MinWidth="150"
+                        Padding="14,0"
+                        VerticalAlignment="Center"
+                        Click="AccountButton_Click" />
+                <!-- Profile picture -->
+                <Border Width="56"
+                        Height="56"
+                        Margin="10,0,10,0"
+                        BorderBrush="#C4AD83"
+                        BorderThickness="2"
+                        CornerRadius="28"
+                        Background="Transparent">
+
+                    <Grid Width="52"
+                          Height="52"
+                          HorizontalAlignment="Center"
+                          VerticalAlignment="Center">
+
+                        <Grid.Clip>
+                            <EllipseGeometry Center="26,26"
+                             RadiusX="26"
+                             RadiusY="26" />
+                        </Grid.Clip>
+
+                        <Image x:Name="ProfileImage"
+                               Source="/Assets/Images/defaultPFP.png"
+                               Width="52"
+                               Height="52"
+                               Stretch="UniformToFill" />
+                    </Grid>
+                </Border>
+            </StackPanel>
+
+            <!-- Sign out -->
+            <Button x:Name="SignOutButton"
+            Grid.Row="0"
+            Content="Sign Out"
+            FontSize="18"
+            Height="40"
+            MinWidth="120"
+            Padding="12,0"
+            HorizontalAlignment="Center"
+            VerticalAlignment="Bottom"
+            Margin="0,0,0,-48"
+            Visibility="Collapsed"
+            Click="SignOut_Click" />
+
+            <Border Grid.Row="1"
+        BorderBrush="Black"
+        BorderThickness="2">
+                <Grid>
+                    <Image x:Name="AvatarImage"
+               Stretch="Uniform"
+               Margin="8" />
+
+                    <TextBlock Text="AVATAR"
+                   FontSize="32"
+                   HorizontalAlignment="Center"
+                   VerticalAlignment="Center" />
+                </Grid>
+            </Border>
+
+            <StackPanel Grid.Row="2"
+            Orientation="Horizontal"
+            HorizontalAlignment="Center"
+            Margin="0,20,0,0">
+
+                <StackPanel.Resources>
                     <Style TargetType="Button" BasedOn="{StaticResource WesternButtonStyle}">
-                            <Setter Property="Width" Value="55" />
-                            <Setter Property="Height" Value="50" />
-                            <Setter Property="FontSize" Value="24" />
-                            <Setter Property="Margin" Value="6,0" />
-                        </Style>
-                    </StackPanel.Resources>
+                        <Setter Property="Width" Value="55" />
+                        <Setter Property="Height" Value="50" />
+                        <Setter Property="FontSize" Value="24" />
+                        <Setter Property="Margin" Value="6,0" />
+                    </Style>
+                </StackPanel.Resources>
 
-                    <Button Content="◀"/>
-                    <Button Content="⚄"/>
-                    <Button Content="▶"/>
-                </StackPanel>
-            </Grid>
+                <Button Content="◀"/>
+                <Button Content="⚄"/>
+                <Button Content="▶"/>
+            </StackPanel>
         </Grid>
+    </Grid>
 </UserControl>

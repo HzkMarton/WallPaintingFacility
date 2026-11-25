@@ -1,45 +1,91 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
-using System.Windows.Media;
 using System.Windows.Media.Imaging;
-using System.Windows.Navigation;
-using System.Windows.Shapes;
 
 namespace WallPaintingFacility
 {
-    /// <summary>
-    /// Interaction logic for MainMenu.xaml
-    /// </summary>
     public partial class MainMenu : UserControl
     {
         public event EventHandler PlayRequested;
         public event EventHandler ExitRequested;
         public event EventHandler AccountRequested;
-        
+        public event EventHandler SignOutRequested;
+
         public MainMenu()
         {
             InitializeComponent();
 
+            PlayerSession.SessionChanged += PlayerSession_SessionChanged;
+            RefreshAccountUI();
+
+            Unloaded += (sender, e) =>
+            {
+                PlayerSession.SessionChanged -= PlayerSession_SessionChanged;
+            };
         }
+
+        private void PlayerSession_SessionChanged(object sender, EventArgs e)
+        {
+            RefreshAccountUI();
+        }
+
+        private void RefreshAccountUI()
+        {
+            if (PlayerSession.IsLoggedIn)
+            {
+                AccountButton.Content = PlayerSession.Username;
+                SignOutButton.Visibility = Visibility.Visible;
+
+                LoadProfilePicture(PlayerSession.ProfilePictureUrl);
+            }
+            else
+            {
+                AccountButton.Content = "Login";
+                SignOutButton.Visibility = Visibility.Collapsed;
+
+                ProfileImage.Source = null;
+            }
+        }
+
+        private void LoadProfilePicture(string url)
+        {
+
+            if (string.IsNullOrWhiteSpace(url))
+                return;
+
+            try
+            {
+                ProfileImage.Source = new BitmapImage(new Uri(url, UriKind.Absolute));
+            }
+            catch
+            {
+                ProfileImage.Source = null;
+            }
+        }
+
         private void Play_Click(object sender, RoutedEventArgs e)
         {
             PlayRequested?.Invoke(this, EventArgs.Empty);
         }
+
         private void Exit_Click(object sender, RoutedEventArgs e)
         {
             ExitRequested?.Invoke(this, EventArgs.Empty);
         }
-        private void Login_Click(object sender, RoutedEventArgs e)
+
+        private void AccountButton_Click(object sender, RoutedEventArgs e)
         {
+            if (PlayerSession.IsLoggedIn)
+                return;
+
             AccountRequested?.Invoke(this, EventArgs.Empty);
+        }
+
+        private void SignOut_Click(object sender, RoutedEventArgs e)
+        {
+            PlayerSession.SignOut();
+            SignOutRequested?.Invoke(this, EventArgs.Empty);
         }
     }
 }
