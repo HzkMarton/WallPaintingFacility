@@ -10,6 +10,7 @@ namespace WallPaintingFacility
 {
     public partial class AccountPanel : UserControl
     {
+        public event EventHandler BackRequested;
         public event EventHandler LoginRequested;
         public event EventHandler SignUpRequested;
 
@@ -28,6 +29,11 @@ namespace WallPaintingFacility
         {
             LoginPanel.Visibility = Visibility.Collapsed;
             SignUpPanel.Visibility = Visibility.Visible;
+        }
+
+        private void Back_Click(object sender, RoutedEventArgs e)
+        {
+            BackRequested?.Invoke(this, EventArgs.Empty);
         }
 
         private async void Login_Click(object sender, RoutedEventArgs e)
@@ -53,7 +59,16 @@ namespace WallPaintingFacility
 
                     if (response.IsSuccessStatusCode)
                     {
+                        var player = await response.Content.ReadFromJsonAsync<LoginResponse>();
+
+                        PlayerSession.SignIn(player.Name, player.ProfilePicture_URL);
+
+                        LoginPanel.Visibility = Visibility.Collapsed;
+                        SignUpPanel.Visibility = Visibility.Collapsed;
+
                         MessageBox.Show("Sikeres bejelentkezés!");
+
+                        LoginRequested?.Invoke(this, EventArgs.Empty);
                     }
                     else
                     {
@@ -102,6 +117,10 @@ namespace WallPaintingFacility
 
                     if (response.IsSuccessStatusCode)
                     {
+                        var player = await response.Content.ReadFromJsonAsync<LoginResponse>();
+
+                        PlayerSession.SignIn(player.Name, player.ProfilePicture_URL);
+
                         MessageBox.Show("Fiókja sikeresen létre lett hozva.");
 
                         SignUpRequested?.Invoke(this, EventArgs.Empty);
@@ -121,10 +140,24 @@ namespace WallPaintingFacility
                 MessageBox.Show("A szerver nem elérhető: " + ex.Message);
             }
         }
+        private void PasswordInput_PasswordChanged(object sender,RoutedEventArgs e)
+        {
+            var input = (PasswordBox)sender;
+
+            input.Tag = input.Password.Length == 0
+                ? "Password"
+                : null;
+        }
         public class PlayerRequest
         {
             public string Name { get; set; }
             public string Password { get; set; }
+        }
+        public class LoginResponse
+        {
+            public int Id { get; set; }
+            public string Name { get; set; }
+            public string ProfilePicture_URL { get; set; }
         }
     }
 }

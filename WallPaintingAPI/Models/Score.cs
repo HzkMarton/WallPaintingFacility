@@ -6,7 +6,8 @@ namespace WallPaintingAPI.Models
     public class Score
     {
         public int Id { get; set; }
-        public TimeOnly Time {  get; set; }
+        public int Time {  get; set; }
+        public int Level { get; set; }
         public int Steps { get; set; }
         public int Player_Id { get; set; }
     }

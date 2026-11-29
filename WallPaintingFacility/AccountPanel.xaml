@@ -4,14 +4,189 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              mc:Ignorable="d"
-             d:DesignHeight="450"
-             d:DesignWidth="400">
+             d:DesignHeight="400"
+             d:DesignWidth="600">
+    <UserControl.Resources>
+        <Style x:Key="WesternButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="#40392D"/>
+            <Setter Property="Foreground" Value="#F5CB76"/>
+            <Setter Property="BorderBrush" Value="#C4AD83"/>
+            <Setter Property="FontFamily" Value="Georgia"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="HorizontalContentAlignment" Value="Center"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="#261E17"
+                            BorderBrush="#261E17"
+                            BorderThickness="2"
+                            CornerRadius="7"
+                            SnapsToDevicePixels="True">
+                            <Border x:Name="Frame"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="3"
+                                CornerRadius="5"
+                                Padding="2">
+                                <Border BorderBrush="#786B53"
+                                    BorderThickness="1"
+                                    CornerRadius="2">
+                                    <ContentPresenter
+                                    Margin="{TemplateBinding Padding}"
+                                    HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                    VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                    RecognizesAccessKey="True"/>
+                                </Border>
+                            </Border>
+                        </Border>
 
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Frame"
+                                    Property="Background"
+                                    Value="#514534"/>
+                                <Setter Property="Foreground" Value="#FFE0A0"/>
+                            </Trigger>
+
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="Frame"
+                                    Property="Background"
+                                    Value="#30291F"/>
+                            </Trigger>
+
+                            <Trigger Property="IsKeyboardFocused" Value="True">
+                                <Setter TargetName="Frame"
+                                    Property="BorderBrush"
+                                    Value="#FFE0A0"/>
+                            </Trigger>
+
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter Property="Opacity" Value="0.5"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style TargetType="Button"
+           BasedOn="{StaticResource WesternButtonStyle}"/>
+        <!-- Login / Sign Up heading -->
+        <Style x:Key="WesternHeading" TargetType="TextBlock">
+            <Setter Property="FontFamily" Value="Georgia"/>
+            <Setter Property="FontSize" Value="32"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Foreground" Value="#FFE2A3"/>
+            <Setter Property="Background" Value="#EB211810"/>
+            <Setter Property="Padding" Value="24,8"/>
+            <Setter Property="HorizontalAlignment" Value="Center"/>
+            <Setter Property="Margin" Value="0,0,0,20"/>
+        </Style>
+
+        <!-- Shared appearance for username and password inputs -->
+        <Style x:Key="WesternInput" TargetType="Control">
+            <Setter Property="Background" Value="#1C1510"/>
+            <Setter Property="Foreground" Value="#FFF0CE"/>
+            <Setter Property="BorderBrush" Value="#D5AE70"/>
+            <Setter Property="BorderThickness" Value="2"/>
+            <Setter Property="FontFamily" Value="Georgia"/>
+            <Setter Property="FontSize" Value="18"/>
+            <Setter Property="Padding" Value="10,0"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Control">
+                        <Border x:Name="InputBorder"
+                        Background="{TemplateBinding Background}"
+                        BorderBrush="{TemplateBinding BorderBrush}"
+                        BorderThickness="{TemplateBinding BorderThickness}"
+                        CornerRadius="5">
+
+                            <Grid>
+                                <ScrollViewer
+                            x:Name="PART_ContentHost"
+                            Margin="0"
+                            VerticalAlignment="Center"
+                            HorizontalScrollBarVisibility="Hidden"
+                            VerticalScrollBarVisibility="Hidden"
+                            Focusable="False"/>
+
+                                <TextBlock
+                            Text="{TemplateBinding Tag}"
+                            Foreground="#BDA98D"
+                            FontFamily="{TemplateBinding FontFamily}"
+                            FontSize="{TemplateBinding FontSize}"
+                            Margin="{TemplateBinding Padding}"
+                            VerticalAlignment="Center"
+                            IsHitTestVisible="False"/>
+                            </Grid>
+                        </Border>
+
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsKeyboardFocusWithin"
+                             Value="True">
+                                <Setter TargetName="InputBorder"
+                                Property="BorderBrush"
+                                Value="#FFE2A3"/>
+                            </Trigger>
+
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter Property="Opacity" Value="0.5"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style TargetType="TextBox"
+       BasedOn="{StaticResource WesternInput}">
+            <Setter Property="CaretBrush" Value="#FFF0CE"/>
+            <Setter Property="SelectionBrush" Value="#805D35"/>
+            <Setter Property="Tag" Value="{x:Null}"/>
+
+            <Style.Triggers>
+                <Trigger Property="Text" Value="">
+                    <Setter Property="Tag" Value="Username"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style TargetType="PasswordBox"
+       BasedOn="{StaticResource WesternInput}">
+            <Setter Property="CaretBrush" Value="#FFF0CE"/>
+            <Setter Property="SelectionBrush" Value="#805D35"/>
+            <Setter Property="Tag" Value="Password"/>
+            <EventSetter Event="PasswordChanged"
+                 Handler="PasswordInput_PasswordChanged"/>
+        </Style>
+    </UserControl.Resources>
     <Grid>
+        <Grid.Background>
+            <ImageBrush
+            ImageSource="/Assets/Images/accountPanelBG.jpg"
+            Stretch="UniformToFill"
+            AlignmentX="Center"
+            AlignmentY="Center"/>
+        </Grid.Background>
+
         <Grid.RowDefinitions>
-            <RowDefinition Height="Auto" />
-            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
+
+        <Button Grid.Row="0"
+                Content="Back"
+                Width="100"
+                Height="45"
+                FontSize="20"
+                HorizontalAlignment="Left"
+                VerticalAlignment="Top"
+                Click="Back_Click"
+                Margin="10,0,0,0" />
 
         <!-- Switch buttons -->
         <StackPanel Orientation="Horizontal"
@@ -37,17 +212,15 @@
                     Grid.Row="1"
                     Width="300"
                     HorizontalAlignment="Center"
-                    VerticalAlignment="Center">
+                    VerticalAlignment="Center" Height="350">
 
             <TextBlock Text="Login"
-                       FontSize="32"
-                       FontWeight="Bold"
-                       Margin="0,0,0,20" />
+           Style="{StaticResource WesternHeading}"/>
 
             <TextBox x:Name="LoginNameBox"
                      Height="40"
                      FontSize="18"
-                     Margin="0,0,0,12" />
+                     Margin="0,0,0,12"/>
 
             <PasswordBox x:Name="LoginPasswordBox"
                          Height="40"
@@ -66,12 +239,10 @@
                     Width="300"
                     HorizontalAlignment="Center"
                     VerticalAlignment="Center"
-                    Visibility="Collapsed">
+                    Visibility="Collapsed" Height="350">
 
             <TextBlock Text="Sign Up"
-                       FontSize="32"
-                       FontWeight="Bold"
-                       Margin="0,0,0,20" />
+           Style="{StaticResource WesternHeading}"/>
 
             <TextBox x:Name="SignUpNameBox"
                      Height="40"
