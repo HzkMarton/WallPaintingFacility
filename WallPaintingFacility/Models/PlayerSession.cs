@@ -5,7 +5,7 @@ namespace WallPaintingFacility
     public static class PlayerSession
     {
         public static string Username { get; private set; }
-        public static string ProfilePictureUrl { get; private set; } = "Assets/Images/defaultPFP.png";
+        public static string ProfilePictureUrl { get; private set; } = "Assets/Images/defaultProfilePicture.png";
 
         public static bool IsLoggedIn => !string.IsNullOrWhiteSpace(Username);
 
@@ -22,7 +22,7 @@ namespace WallPaintingFacility
         public static void SignOut()
         {
             Username = null;
-            ProfilePictureUrl = "Assets/Images/defaultPFP.png";
+            ProfilePictureUrl = "Assets/Images/defaultProfilePicture.png";
 
             SessionChanged?.Invoke(null, EventArgs.Empty);
         }

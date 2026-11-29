@@ -8,33 +8,26 @@ using WallPaintingFacility.Models;
 
 namespace WallPaintingFacility
 {
-    /// <summary>
-    /// Interaction logic for MainWindow.xaml
-    /// </summary>
     public partial class MainWindow : Window
     {
         private Sponge sponge;
         private Level chosen;
+
         public MainWindow()
         {
             InitializeComponent();
             Assets.Initialize();
-            var menu = new MainMenu();
-            menu.PlayRequested += (sender, e) => StartGame("level2.json");
-            menu.ExitRequested += (sender, e) => Close();
-            menu.AccountRequested += (sender, e) => ShowAccountPanel();
-            menu.SignOutRequested += (sender, e) => ShowMainMenu();
-            menu.ScoresRequested += (sender, e) => ShowPlayerScores();
-            MainContent.Content = menu;
 
+            ShowMainMenu();
         }
+
         private void ShowPlayerScores()
         {
             MainContent.Content = new PlayerScores();
-
             MainContent.Visibility = Visibility.Visible;
             GameCanvas.Visibility = Visibility.Collapsed;
         }
+
         private void ShowAccountPanel()
         {
             var accountPanel = new AccountPanel();
@@ -51,33 +44,31 @@ namespace WallPaintingFacility
         private void ShowMainMenu()
         {
             var menu = new MainMenu();
-            menu.PlayRequested += (sender, e) => StartGame("level2.json");
+
+            menu.PlayLevelRequested += (sender, levelFile) => StartGame(levelFile);
             menu.ExitRequested += (sender, e) => Close();
             menu.AccountRequested += (sender, e) => ShowAccountPanel();
-            menu.SignOutRequested += (sender, e) =>
-            {
-                PlayerSession.SignOut();
-                ShowMainMenu();
-            };
+            menu.SignOutRequested += (sender, e) => ShowMainMenu();
+            menu.ScoresRequested += (sender, e) => ShowPlayerScores();
 
             MainContent.Content = menu;
             MainContent.Visibility = Visibility.Visible;
             GameCanvas.Visibility = Visibility.Collapsed;
         }
 
-        private void StartGame(string levelpath)
+        private void StartGame(string levelPath)
         {
             MainContent.Content = null;
             MainContent.Visibility = Visibility.Collapsed;
             GameCanvas.Visibility = Visibility.Visible;
-            
+
             GameCanvas.Children.Clear();
             RenderOptions.SetBitmapScalingMode(GameCanvas, BitmapScalingMode.NearestNeighbor);
-            this.Background = new ImageBrush(new BitmapImage(new Uri("Assets/Images/background.jpg", UriKind.Relative)));
+            Background = new ImageBrush(
+                new BitmapImage(new Uri("Assets/Images/background.jpg", UriKind.Relative)));
 
-            chosen = Level.Load($"Assets/Levels/{ levelpath}");
+            chosen = Level.Load($"Assets/Levels/{levelPath}");
             chosen.Initialize();
-            
 
             foreach (var rect in chosen.Paint())
             {
@@ -86,40 +77,60 @@ namespace WallPaintingFacility
 
             sponge = new Sponge(chosen.SpongeX, chosen.SpongeY);
             sponge.PaintRect(chosen, GameCanvas);
+
             chosen.Blocks[sponge.Y][sponge.X] = -1;
             GameCanvas.Children.Add(sponge.Texture);
+
             GameCanvas.Width = chosen.TileX * 32;
             GameCanvas.Height = chosen.TileY * 32;
         }
+
         private async void Window_KeyDown(object sender, KeyEventArgs e)
         {
-            if (sponge == null || sponge.isMoving) return;
-            
+            if (sponge == null || sponge.isMoving)
+                return;
+
             switch (e.Key)
             {
                 case Key.A:
                 case Key.Left:
                     await sponge.MoveLeft(chosen, GameCanvas);
                     break;
+
                 case Key.D:
                 case Key.Right:
                     await sponge.MoveRight(chosen, GameCanvas);
                     break;
+
                 case Key.W:
                 case Key.Up:
                     await sponge.MoveUp(chosen, GameCanvas);
                     break;
+
                 case Key.S:
                 case Key.Down:
                     await sponge.MoveDown(chosen, GameCanvas);
                     break;
             }
-            if (chosen.stats.Steps == 0) chosen.stats.Stopper.Start();
+
+            if (chosen.stats.Steps == 0)
+                chosen.stats.Stopper.Start();
+
             chosen.Blocks[sponge.Y][sponge.X] = -1;
             chosen.stats.Steps++;
-            bool nyert = true;
-            foreach (int[] i in chosen.Blocks) if (i.Contains(0)) nyert = false;
-            if (nyert)
+
+            bool won = true;
+
+            foreach (int[] row in chosen.Blocks)
+            {
+                if (row.Contains(0))
+                {
+                    won = false;
+                    break;
+                }
+            }
+
+            if (won)
             {
                 chosen.stats.Stopper.Stop();
                 throw new Exception("nyertél");
@@ -129,8 +140,9 @@ namespace WallPaintingFacility
         private void Window_Loaded(object sender, RoutedEventArgs e)
         {
             var dpi = VisualTreeHelper.GetDpi(this);
-            GameCanvas.LayoutTransform = new ScaleTransform(2.0 / dpi.DpiScaleX, 2.0 / dpi.DpiScaleY);
-            
+            GameCanvas.LayoutTransform = new ScaleTransform(
+                2.0 / dpi.DpiScaleX,
+                2.0 / dpi.DpiScaleY);
         }
     }
 }
