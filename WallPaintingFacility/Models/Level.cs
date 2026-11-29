@@ -18,13 +18,21 @@ namespace WallPaintingFacility.Models
         public string Name { get; set; }
         public string Description { get; set; }
         public int[][] Blocks { get; set; } 
+        public int SpongeX {  get; set; }
+        public int SpongeY {  get; set; }
         public int TileX { get; set; }
         public int TileY { get; set; }
-
+        public Stats stats { get; set; }
 
         public static Level Load(string path)
         {
             return JsonSerializer.Deserialize<Level>(File.ReadAllText(path));
+        }
+        public void Initialize()
+        {
+            this.TileX = this.Blocks[0].Length;
+            this.TileY = this.Blocks.Length;
+            this.stats = new Stats();
         }
         public List<Rectangle> Paint()
         {
