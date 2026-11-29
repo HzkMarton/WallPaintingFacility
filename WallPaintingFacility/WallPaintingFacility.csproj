@@ -125,6 +125,7 @@
     <Compile Include="Models\Assets.cs" />
     <Compile Include="Models\PlayerSession.cs" />
     <Compile Include="Models\Sponge.cs" />
+    <Compile Include="Models\WinPage.cs" />
     <Compile Include="PlayerScores.xaml.cs">
       <DependentUpon>PlayerScores.xaml</DependentUpon>
     </Compile>
