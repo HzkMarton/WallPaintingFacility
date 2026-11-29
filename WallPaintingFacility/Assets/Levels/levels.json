@@ -1,0 +1,12 @@
+{
+    "LevelsData":[
+      {
+        "Name": "1. Pálya",
+        "Source": "level1.json"
+      },
+      {
+        "Name": "2. Pálya",
+        "Source": "level2.json"
+      }
+    ]
+}

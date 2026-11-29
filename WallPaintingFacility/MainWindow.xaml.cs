@@ -20,7 +20,7 @@ namespace WallPaintingFacility
             InitializeComponent();
             Assets.Initialize();
             var menu = new MainMenu();
-            menu.PlayRequested += (sender, e) => StartGame();
+            menu.PlayRequested += (sender, e) => StartGame("level2.json");
             menu.ExitRequested += (sender, e) => Close();
             menu.AccountRequested += (sender, e) => ShowAccountPanel();
             menu.SignOutRequested += (sender, e) => ShowMainMenu();
@@ -51,7 +51,7 @@ namespace WallPaintingFacility
         private void ShowMainMenu()
         {
             var menu = new MainMenu();
-            menu.PlayRequested += (sender, e) => StartGame();
+            menu.PlayRequested += (sender, e) => StartGame("level2.json");
             menu.ExitRequested += (sender, e) => Close();
             menu.AccountRequested += (sender, e) => ShowAccountPanel();
             menu.SignOutRequested += (sender, e) =>
@@ -65,7 +65,7 @@ namespace WallPaintingFacility
             GameCanvas.Visibility = Visibility.Collapsed;
         }
 
-        private void StartGame()
+        private void StartGame(string levelpath)
         {
             MainContent.Content = null;
             MainContent.Visibility = Visibility.Collapsed;
@@ -75,7 +75,7 @@ namespace WallPaintingFacility
             RenderOptions.SetBitmapScalingMode(GameCanvas, BitmapScalingMode.NearestNeighbor);
             this.Background = new ImageBrush(new BitmapImage(new Uri("Assets/Images/background.jpg", UriKind.Relative)));
 
-            chosen = Level.Load("Assets/Levels/level2.json");
+            chosen = Level.Load($"Assets/Levels/{ levelpath}");
             chosen.Initialize();
             
 
