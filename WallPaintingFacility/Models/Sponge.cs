@@ -19,10 +19,10 @@ namespace WallPaintingFacility.Models
         public Rectangle Texture { get; set; }
         public bool isMoving { get; set; }
 
-        public Sponge()
+        public Sponge(int x, int y)
         {
-            this.X = 1;
-            this.Y = 1;
+            this.X = x;
+            this.Y = y;
             this.isMoving = false;
             this.Texture = new Rectangle();
             this.Texture.Height = 32;
@@ -41,11 +41,12 @@ namespace WallPaintingFacility.Models
         {
             this.isMoving = true;
             int[] line = level.Blocks[Y];
-            while (X - 1 > -1 && line[X - 1] == 0)
+            while (X - 1 > -1 && line[X - 1] <= 0)
             {
                 X--;
                 await MoveSponge(X * 32, 0, true);
                 PaintRect(level, gameCanvas);
+                level.Blocks[Y][X] = -1;
             }
             this.isMoving = false;
         }
@@ -54,11 +55,12 @@ namespace WallPaintingFacility.Models
         {
             this.isMoving = true;
             int[] line = level.Blocks[Y];
-            while(X+1 < line.Length && line[X+1] == 0)
+            while(X+1 < line.Length && line[X+1] <= 0)
             {
                 X++;
                 await MoveSponge(X * 32, 0, true);
                 PaintRect(level, gameCanvas);
+                level.Blocks[Y][X] = -1;
             }
             this.isMoving = false;
         }
@@ -66,11 +68,12 @@ namespace WallPaintingFacility.Models
         public async Task MoveUp(Level level, Canvas gameCanvas)
         {
             this.isMoving = true;
-            while (Y-1 > -1 && level.Blocks[Y-1][X] == 0)
+            while (Y-1 > -1 && level.Blocks[Y-1][X] <= 0)
             {
                 Y--;
                 await MoveSponge(0, Y * 32, false);
                 PaintRect(level, gameCanvas);
+                level.Blocks[Y][X] = -1;
             }
             this.isMoving = false;
         }
@@ -78,15 +81,16 @@ namespace WallPaintingFacility.Models
         public async Task MoveDown(Level level, Canvas gameCanvas)
         {
             this.isMoving = true;
-            while (Y + 1 <level.Blocks.Length && level.Blocks[Y+1][X] == 0)
+            while (Y + 1 <level.Blocks.Length && level.Blocks[Y+1][X] <= 0)
             {
                 Y++;
                 await MoveSponge(0, Y * 32, false);
                 PaintRect(level, gameCanvas);
+                level.Blocks[Y][X] = -1;
             }
             this.isMoving = false;
         }
-        private void PaintRect(Level level, Canvas gameCanvas)
+        public void PaintRect(Level level, Canvas gameCanvas)
         {
             int ChildToPaint = Y * level.TileX + X;
             Rectangle r = gameCanvas.Children[ChildToPaint] as Rectangle;

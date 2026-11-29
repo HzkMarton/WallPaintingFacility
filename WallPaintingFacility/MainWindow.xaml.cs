@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Linq;
 using System.Windows;
 using System.Windows.Input;
 using System.Windows.Media;
@@ -59,54 +60,67 @@ namespace WallPaintingFacility
             MainContent.Content = null;
             MainContent.Visibility = Visibility.Collapsed;
             GameCanvas.Visibility = Visibility.Visible;
-
+            
             GameCanvas.Children.Clear();
             RenderOptions.SetBitmapScalingMode(GameCanvas, BitmapScalingMode.NearestNeighbor);
             this.Background = new ImageBrush(new BitmapImage(new Uri("Assets/Images/background.jpg", UriKind.Relative)));
 
-            chosen = Level.Load("Assets/Levels/level1.json");
-
-            chosen.TileX = chosen.Blocks[0].Length;
-            chosen.TileY = chosen.Blocks.Length;
+            chosen = Level.Load("Assets/Levels/level2.json");
+            chosen.Initialize();
+            
 
             foreach (var rect in chosen.Paint())
             {
                 GameCanvas.Children.Add(rect);
             }
 
-            sponge = new Sponge();
+            sponge = new Sponge(chosen.SpongeX, chosen.SpongeY);
+            sponge.PaintRect(chosen, GameCanvas);
+            chosen.Blocks[sponge.Y][sponge.X] = -1;
             GameCanvas.Children.Add(sponge.Texture);
+            GameCanvas.Width = chosen.TileX * 32;
+            GameCanvas.Height = chosen.TileY * 32;
         }
-        private void Window_KeyDown(object sender, KeyEventArgs e)
+        private async void Window_KeyDown(object sender, KeyEventArgs e)
         {
             if (sponge == null || sponge.isMoving) return;
+            
             switch (e.Key)
             {
                 case Key.A:
                 case Key.Left:
-                    sponge.MoveLeft(chosen, GameCanvas);
+                    await sponge.MoveLeft(chosen, GameCanvas);
                     break;
                 case Key.D:
                 case Key.Right:
-                    sponge.MoveRight(chosen, GameCanvas);
+                    await sponge.MoveRight(chosen, GameCanvas);
                     break;
                 case Key.W:
                 case Key.Up:
-                    sponge.MoveUp(chosen, GameCanvas);
+                    await sponge.MoveUp(chosen, GameCanvas);
                     break;
                 case Key.S:
                 case Key.Down:
-                    sponge.MoveDown(chosen, GameCanvas);
+                    await sponge.MoveDown(chosen, GameCanvas);
                     break;
             }
-
-
+            if (chosen.stats.Steps == 0) chosen.stats.Stopper.Start();
+            chosen.Blocks[sponge.Y][sponge.X] = -1;
+            chosen.stats.Steps++;
+            bool nyert = true;
+            foreach (int[] i in chosen.Blocks) if (i.Contains(0)) nyert = false;
+            if (nyert)
+            {
+                chosen.stats.Stopper.Stop();
+                throw new Exception("nyertél");
+            }
         }
 
         private void Window_Loaded(object sender, RoutedEventArgs e)
         {
             var dpi = VisualTreeHelper.GetDpi(this);
             GameCanvas.LayoutTransform = new ScaleTransform(2.0 / dpi.DpiScaleX, 2.0 / dpi.DpiScaleY);
+            
         }
     }
 }
