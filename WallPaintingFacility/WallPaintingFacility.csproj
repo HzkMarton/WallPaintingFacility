@@ -120,6 +120,7 @@
     <Compile Include="Models\Level.cs" />
     <Compile Include="Models\Assets.cs" />
     <Compile Include="Models\Sponge.cs" />
+    <Compile Include="Models\Stats.cs" />
     <Compile Include="Properties\AssemblyInfo.cs">
       <SubType>Code</SubType>
     </Compile>
@@ -137,6 +138,9 @@
       <Generator>ResXFileCodeGenerator</Generator>
       <LastGenOutput>Resources.Designer.cs</LastGenOutput>
     </EmbeddedResource>
+    <None Include="Assets\Levels\level2.json">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
     <None Include="Assets\Levels\level1.json">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
