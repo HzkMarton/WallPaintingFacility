@@ -11,6 +11,7 @@ namespace WallPaintingFacility
         public event EventHandler ExitRequested;
         public event EventHandler AccountRequested;
         public event EventHandler SignOutRequested;
+        public event EventHandler ScoresRequested;
 
         public MainMenu()
         {
@@ -44,7 +45,7 @@ namespace WallPaintingFacility
                 AccountButton.Content = "Login";
                 SignOutButton.Visibility = Visibility.Collapsed;
 
-                ProfileImage.Source = null;
+                ProfileImage.Source = new BitmapImage(new Uri("Assets/Images/defaultPFP.png", UriKind.Relative));
             }
         }
 
@@ -60,7 +61,7 @@ namespace WallPaintingFacility
             }
             catch
             {
-                ProfileImage.Source = null;
+                ProfileImage.Source = new BitmapImage(new Uri("Assets/Images/defaultPFP.png", UriKind.Relative));
             }
         }
 
@@ -86,6 +87,10 @@ namespace WallPaintingFacility
         {
             PlayerSession.SignOut();
             SignOutRequested?.Invoke(this, EventArgs.Empty);
+        }
+        private void Scores_Click(object sender, RoutedEventArgs e)
+        {
+            ScoresRequested?.Invoke(this, EventArgs.Empty);
         }
     }
 }

@@ -23,8 +23,16 @@ namespace WallPaintingFacility
             menu.ExitRequested += (sender, e) => Close();
             menu.AccountRequested += (sender, e) => ShowAccountPanel();
             menu.SignOutRequested += (sender, e) => ShowMainMenu();
+            menu.ScoresRequested += (sender, e) => ShowPlayerScores();
             MainContent.Content = menu;
-            
+
+        }
+        private void ShowPlayerScores()
+        {
+            MainContent.Content = new PlayerScores();
+
+            MainContent.Visibility = Visibility.Visible;
+            GameCanvas.Visibility = Visibility.Collapsed;
         }
         private void ShowAccountPanel()
         {

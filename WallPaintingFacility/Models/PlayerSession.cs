@@ -1,5 +1,4 @@
 ﻿using System;
-using WallPaintingFacility.Models;
 
 namespace WallPaintingFacility
 {

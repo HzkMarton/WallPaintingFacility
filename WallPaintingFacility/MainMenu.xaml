@@ -99,7 +99,8 @@
                 </StackPanel.Resources>
 
                 <Button Content="Play" Click="Play_Click" />
-                <Button Content="Credits" />    
+                <Button Content="Credits" />
+                <Button Content="Scores" Click="Scores_Click" />
                 <Button Content="Exit" Click="Exit_Click" />
             </StackPanel>
 
@@ -171,17 +172,17 @@
             Click="SignOut_Click" />
 
             <Border Grid.Row="1"
-        BorderBrush="Black"
-        BorderThickness="2">
+            BorderBrush="Black"
+            BorderThickness="2">
                 <Grid>
                     <Image x:Name="AvatarImage"
-               Stretch="Uniform"
-               Margin="8" />
+                    Stretch="Uniform"
+                    Margin="8" />
 
                     <TextBlock Text="AVATAR"
-                   FontSize="32"
-                   HorizontalAlignment="Center"
-                   VerticalAlignment="Center" />
+                    FontSize="32"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center" />
                 </Grid>
             </Border>
 

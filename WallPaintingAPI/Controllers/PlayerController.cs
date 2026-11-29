@@ -79,5 +79,48 @@ namespace WallPaintingAPI.Controllers
 
             return Ok(existingPlayer);
         }
+        [HttpGet]
+        public async Task<IActionResult> GetPlayers()
+        {
+            var players = await _context.Players
+                .AsNoTracking()
+                .ToListAsync();
+
+            return Ok(players);
+        }
+    }
+}
+namespace WallPaintingAPI.Controllers
+{
+    [ApiController]
+    [Route("api/score")]
+    public class ScoreController : ControllerBase
+    {
+        private readonly PlayerContext _context;
+
+        public ScoreController(PlayerContext context)
+        {
+            _context = context;
+        }
+
+        [HttpGet]
+        public async Task<IActionResult> GetScores()
+        {
+            var scores = await _context.Scores.AsNoTracking().Join(
+                _context.Players.AsNoTracking(),
+                score => score.Player_Id,
+                player => player.Id,
+                (score, player) => new
+                {
+                    score.Id,
+                    PlayerName = player.Name,
+                    score.Level,
+                    score.Steps,
+                    score.Time
+                }
+            ).ToListAsync();
+
+            return Ok(scores);
+        }
     }
 }
