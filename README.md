@@ -60,14 +60,11 @@ Az alkalmazás a következő fő képernyőket tartalmazza:
 
 - A regisztráció felhasználónév és jelszó megadásával történik
 - A bejelentkezés a helyi adatbázisban tárolt fiókok alapján működik
-- A jelszavak nem kerülnek egyszerű szövegként tárolásra
-- A jelszókezelés biztonságos módszertant követ
 - A profilkép a helyi adatbázisban tárolódik
 
-További ajánlott biztonsági gyakorlatok:
-
-- Erős jelszó-szabályok alkalmazása
-- Minden felhasználói input validálása
+>[!Important]
+>- Erős jelszó-szabályok alkalmazása
+>- Minden felhasználói input validálása
 
 ## Játékmenet
 
