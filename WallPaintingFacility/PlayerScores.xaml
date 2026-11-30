@@ -135,7 +135,6 @@
         <Style TargetType="TextBox" BasedOn="{StaticResource WesternInput}">
             <Setter Property="CaretBrush" Value="#FFF0CE"/>
             <Setter Property="SelectionBrush" Value="#805D35"/>
-            <Setter Property="Tag" Value="Player search"/>
         </Style>
 
         <Style x:Key="WesternComboBoxItem" TargetType="ComboBoxItem">
