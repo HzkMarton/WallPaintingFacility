@@ -1,10 +1,13 @@
 ﻿using System;
 using System.Linq;
+using System.Net.Http;
+using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using WallPaintingFacility.Models;
+using System.Net.Http.Json;
 
 namespace WallPaintingFacility
 {
@@ -134,13 +137,51 @@ namespace WallPaintingFacility
                 PlayerWin = true;
                 chosen.stats.Stopper.Stop();
                 WinPage win = new WinPage(chosen.stats, GameCanvas);
-                win.back+= (s, ev)=> ShowMainMenu();
+                win.back += (s, ev) => ShowMainMenu();
                 GameCanvas.Children.Clear();
                 GameCanvas.Children.Add(win);
+                await SaveScore();
 
             }
         }
 
+        private async Task SaveScore()
+        {
+            if(!PlayerSession.IsLoggedIn) return;
+            var score = new
+            {
+                Player_Id = PlayerSession.UserId,
+                Level = chosen.Id+1,
+                Steps = chosen.stats.Steps,
+                Time = (int)chosen.stats.Stopper.Elapsed.TotalSeconds
+            };
+
+            try
+            {
+                using (HttpResponseMessage response =
+                await new HttpClient().PostAsJsonAsync("https://localhost:7091/api/score", score))
+                {
+                    if (!response.IsSuccessStatusCode)
+                    {
+                        string body = await response.Content.ReadAsStringAsync();
+
+                        MessageBox.Show(
+                            $"Státusz: {(int)response.StatusCode} {response.StatusCode}\n{body}",
+                            "Hiba",
+                            MessageBoxButton.OK,
+                            MessageBoxImage.Warning);
+                    }
+                }
+            }
+            catch (HttpRequestException)
+            {
+                MessageBox.Show(
+                    "Nem sikerült csatlakozni a szerverhez.",
+                    "Hiba",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Warning);
+            }
+        }
         private void Window_Loaded(object sender, RoutedEventArgs e)
         {
             var dpi = VisualTreeHelper.GetDpi(this);

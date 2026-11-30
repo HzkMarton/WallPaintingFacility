@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Net.Http;
 using System.Net.Http.Json;
 using System.Threading.Tasks;
@@ -39,11 +40,16 @@ namespace WallPaintingFacility
                     "https://localhost:7091/api/score"
                 ) ?? new List<Score>();
 
+                Scores = Scores.OrderBy(x => x.Time).ToList();
+
+                StatDisplay.Items.Clear();
+
                 foreach (var item in Scores)
                 {
                     StatDisplay.Items.Add(
                         $"{item.Id} | {item.PlayerName} | {item.Level} | {item.Steps} | {item.Time}"
                     );
+
                     if (!LevelSelect.Items.Contains(item.Level))
                     {
                         LevelSelect.Items.Add(item.Level);
