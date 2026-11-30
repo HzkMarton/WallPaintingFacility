@@ -84,12 +84,11 @@ namespace WallPaintingFacility
             GameCanvas.Width = chosen.TileX * 32;
             GameCanvas.Height = chosen.TileY * 32;
         }
-
+        public static bool PlayerWin = false;
         private async void Window_KeyDown(object sender, KeyEventArgs e)
         {
-            if (sponge == null || sponge.isMoving)
-                return;
-
+            if (sponge == null || sponge.isMoving || PlayerWin) return;
+            
             switch (e.Key)
             {
                 case Key.A:
@@ -132,8 +131,13 @@ namespace WallPaintingFacility
 
             if (won)
             {
+                PlayerWin = true;
                 chosen.stats.Stopper.Stop();
-                throw new Exception("nyertél");
+                WinPage win = new WinPage(chosen.stats, GameCanvas);
+                win.back+= (s, ev)=> ShowMainMenu();
+                GameCanvas.Children.Clear();
+                GameCanvas.Children.Add(win);
+
             }
         }
 
