@@ -1,7 +1,5 @@
 {
-  "Id": 0,
-  "Name": "Penthouse",
-  "Description": "Kezd\u0151 p\u00E1lya",
+  "Id": 2,
   "SpongeX": 1,
   "SpongeY": 7,
   "Blocks": [
