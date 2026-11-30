@@ -10,7 +10,7 @@ CREATE TABLE users (
 USE WallPainting;
 CREATE TABLE Achievements (
     id INT AUTO_INCREMENT PRIMARY KEY,
-    time TIME NOT NULL,
+    time INT NOT NULL,
     steps INT NOT NULL,
     player_id INT NOT NULL,
     level INT NOT NULL,
