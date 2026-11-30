@@ -57,7 +57,6 @@ namespace WallPaintingAPI.Controllers
             {
                 player.Id,
                 player.Name,
-                player.Password,
                 player.ProfilePicture_URL
             });
         }
