@@ -171,22 +171,28 @@
                     Click="AccountButton_Click"/>
 
             <Border Width="75"
-                    Height="75"
-                    Margin="12,0,0,0"
-                    BorderBrush="#C4AD83"
-                    BorderThickness="2"
-                    CornerRadius="37.5"
-                    Background="Transparent"
-                    VerticalAlignment="Center">
-                <Border.Clip>
-                    <EllipseGeometry Center="37.5,37.5"
-                                     RadiusX="37.5"
-                                     RadiusY="37.5"/>
-                </Border.Clip>
+            Height="75"
+            Margin="12,0,0,0"
+            BorderBrush="#C4AD83"
+            BorderThickness="2"
+            CornerRadius="37.5"
+            Background="#1C1510"
+            VerticalAlignment="Center">
+                <Grid Width="71"
+                      Height="71"
+                      ClipToBounds="True">  
+                    <Grid.Clip>
+                        <EllipseGeometry Center="35.5,35.5"
+                             RadiusX="35.5"
+                             RadiusY="35.5"/>
+                    </Grid.Clip>
 
-                <Image x:Name="ProfileImage"
-                       Source="/Assets/Images/defaultProfilePicture.png"
-                       Stretch="UniformToFill"/>
+                    <Image x:Name="ProfileImage"
+                           Source="/Assets/Images/defaultProfilePicture.png"
+                           Stretch="UniformToFill"
+                           HorizontalAlignment="Center"
+                           VerticalAlignment="Center"/>
+                </Grid>
             </Border>
 
             <Button x:Name="SignOutButton"

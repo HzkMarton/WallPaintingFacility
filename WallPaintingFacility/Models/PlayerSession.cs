@@ -4,6 +4,7 @@ namespace WallPaintingFacility
 {
     public static class PlayerSession
     {
+        public static int UserId { get; private set; }
         public static string Username { get; private set; }
         public static string ProfilePictureUrl { get; private set; } = "Assets/Images/defaultProfilePicture.png";
 
@@ -11,8 +12,9 @@ namespace WallPaintingFacility
 
         public static event EventHandler SessionChanged;
 
-        public static void SignIn(string username, string profilePictureUrl)
+        public static void SignIn(int userId, string username, string profilePictureUrl)
         {
+            UserId = userId;
             Username = username;
             ProfilePictureUrl = profilePictureUrl;
 
@@ -21,6 +23,7 @@ namespace WallPaintingFacility
 
         public static void SignOut()
         {
+            UserId = 0;
             Username = null;
             ProfilePictureUrl = "Assets/Images/defaultProfilePicture.png";
 

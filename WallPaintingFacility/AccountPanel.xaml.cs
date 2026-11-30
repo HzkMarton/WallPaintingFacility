@@ -1,10 +1,9 @@
 ﻿using System;
 using System.Net.Http;
 using System.Net.Http.Json;
-using System.Numerics;
-using System.Text.Json;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Media.Imaging;
 
 namespace WallPaintingFacility
 {
@@ -13,6 +12,7 @@ namespace WallPaintingFacility
         public event EventHandler BackRequested;
         public event EventHandler LoginRequested;
         public event EventHandler SignUpRequested;
+        private string DefaultProfilePicture = "Assets/Images/defaultProfilePicture.png";
 
         public AccountPanel()
         {
@@ -61,7 +61,7 @@ namespace WallPaintingFacility
                     {
                         var player = await response.Content.ReadFromJsonAsync<LoginResponse>();
 
-                        PlayerSession.SignIn(player.Name, player.ProfilePicture_URL);
+                        PlayerSession.SignIn(player.Id, player.Name, player.ProfilePicture_URL);
 
                         LoginPanel.Visibility = Visibility.Collapsed;
                         SignUpPanel.Visibility = Visibility.Collapsed;
@@ -101,7 +101,8 @@ namespace WallPaintingFacility
             var newPlayer = new PlayerRequest
             {
                 Name = name,
-                Password = password
+                Password = password,
+                ProfilePicture_URL = GetProfilePictureUrl()
             };
 
             try
@@ -119,7 +120,7 @@ namespace WallPaintingFacility
                     {
                         var player = await response.Content.ReadFromJsonAsync<LoginResponse>();
 
-                        PlayerSession.SignIn(player.Name, player.ProfilePicture_URL);
+                        PlayerSession.SignIn(player.Id, player.Name, player.ProfilePicture_URL);
 
                         MessageBox.Show("Fiókja sikeresen létre lett hozva.");
 
@@ -140,7 +141,7 @@ namespace WallPaintingFacility
                 MessageBox.Show("A szerver nem elérhető: " + ex.Message);
             }
         }
-        private void PasswordInput_PasswordChanged(object sender,RoutedEventArgs e)
+        private void PasswordInput_PasswordChanged(object sender, RoutedEventArgs e)
         {
             var input = (PasswordBox)sender;
 
@@ -148,10 +149,40 @@ namespace WallPaintingFacility
                 ? "Password"
                 : null;
         }
+        private void ProfilePictureLinkBox_TextChanged(object sender, TextChangedEventArgs e)
+        {
+            string url = GetProfilePictureUrl();
+
+            try
+            {
+                SignUpProfilePreview.Source = new BitmapImage(
+                    new Uri(url, UriKind.RelativeOrAbsolute));
+            }
+            catch
+            {
+                SignUpProfilePreview.Source = new BitmapImage(
+                    new Uri(DefaultProfilePicture, UriKind.Relative));
+            }
+        }
+
+        private string GetProfilePictureUrl()
+        {
+            string enteredUrl = ProfilePictureLinkBox.Text?.Trim();
+
+            if (!string.IsNullOrWhiteSpace(enteredUrl) &&
+                Uri.TryCreate(enteredUrl, UriKind.Absolute, out Uri uri) &&
+                (uri.Scheme == Uri.UriSchemeHttp || uri.Scheme == Uri.UriSchemeHttps))
+            {
+                return enteredUrl;
+            }
+
+            return DefaultProfilePicture;
+        }
         public class PlayerRequest
         {
             public string Name { get; set; }
             public string Password { get; set; }
+            public string ProfilePicture_URL { get; set; }
         }
         public class LoginResponse
         {

@@ -57,7 +57,7 @@ namespace WallPaintingFacility
 
             try
             {
-                ProfileImage.Source = new BitmapImage(new Uri(url, UriKind.Absolute));
+                ProfileImage.Source = new BitmapImage(new Uri(url, UriKind.RelativeOrAbsolute));
             }
             catch
             {
