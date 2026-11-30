@@ -15,8 +15,6 @@ namespace WallPaintingFacility.Models
     internal class Level
     {
         public int Id { get; set; }
-        public string Name { get; set; }
-        public string Description { get; set; }
         public int[][] Blocks { get; set; } 
         public int SpongeX {  get; set; }
         public int SpongeY {  get; set; }
