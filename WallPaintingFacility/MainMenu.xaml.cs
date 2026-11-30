@@ -104,5 +104,14 @@ namespace WallPaintingFacility
         {
             ScoresRequested?.Invoke(this, EventArgs.Empty);
         }
+        private void Credits_Click(object sender, RoutedEventArgs e)
+        {
+            CreditsPopup.IsOpen = true;
+        }
+
+        private void CloseCredits_Click(object sender, RoutedEventArgs e)
+        {
+            CreditsPopup.IsOpen = false;
+        }
     }
 }

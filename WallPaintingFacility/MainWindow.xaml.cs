@@ -1,13 +1,13 @@
 ﻿using System;
 using System.Linq;
 using System.Net.Http;
+using System.Net.Http.Json;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using WallPaintingFacility.Models;
-using System.Net.Http.Json;
 
 namespace WallPaintingFacility
 {
@@ -26,7 +26,11 @@ namespace WallPaintingFacility
 
         private void ShowPlayerScores()
         {
-            MainContent.Content = new PlayerScores();
+            var scoresPage = new PlayerScores();
+
+            scoresPage.BackRequested += (sender, e) => ShowMainMenu();
+
+            MainContent.Content = scoresPage;
             MainContent.Visibility = Visibility.Visible;
             GameCanvas.Visibility = Visibility.Collapsed;
         }
@@ -46,6 +50,12 @@ namespace WallPaintingFacility
 
         private void ShowMainMenu()
         {
+            sponge = null;
+            chosen = null;
+            PlayerWin = false;
+
+            GameCanvas.Children.Clear();
+
             var menu = new MainMenu();
 
             menu.PlayLevelRequested += (sender, levelFile) => StartGame(levelFile);
@@ -61,6 +71,7 @@ namespace WallPaintingFacility
 
         private void StartGame(string levelPath)
         {
+            PlayerWin = false;
             MainContent.Content = null;
             MainContent.Visibility = Visibility.Collapsed;
             GameCanvas.Visibility = Visibility.Visible;
@@ -86,12 +97,15 @@ namespace WallPaintingFacility
 
             GameCanvas.Width = chosen.TileX * 32;
             GameCanvas.Height = chosen.TileY * 32;
+            GameCanvas.Focusable = true;
+            GameCanvas.Focus();
+            Keyboard.Focus(GameCanvas);
         }
         public static bool PlayerWin = false;
         private async void Window_KeyDown(object sender, KeyEventArgs e)
         {
-            if (sponge == null || sponge.isMoving || PlayerWin) return;
-            
+            if (sponge == null || chosen == null || sponge.isMoving || PlayerWin || GameCanvas.Visibility != Visibility.Visible)return;
+
             switch (e.Key)
             {
                 case Key.A:
@@ -147,11 +161,11 @@ namespace WallPaintingFacility
 
         private async Task SaveScore()
         {
-            if(!PlayerSession.IsLoggedIn) return;
+            if (!PlayerSession.IsLoggedIn) return;
             var score = new
             {
                 Player_Id = PlayerSession.UserId,
-                Level = chosen.Id+1,
+                Level = chosen.Id + 1,
                 Steps = chosen.stats.Steps,
                 Time = (int)chosen.stats.Stopper.Elapsed.TotalSeconds
             };
