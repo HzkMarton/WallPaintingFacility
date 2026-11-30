@@ -38,15 +38,10 @@
                 </Style>
             </StackPanel.Resources>
 
-            <Button x:Name="PlayButton"
-                    Content="Play"
-                    Click="Play_Click"/>
-
-            <Button Content="Credits"/>
-            <Button Content="Scores"
-                    Click="Scores_Click"/>
-            <Button Content="Exit"
-                    Click="Exit_Click"/>
+            <Button x:Name="PlayButton" Content="Play" Click="Play_Click"/>
+            <Button x:Name="CreditsButton" Content="Credits" Click="Credits_Click"/>
+            <Button x:Name="ScoresButton" Content="Scores" Click="Scores_Click"/>
+            <Button x:Name="ExitButton" Content="Exit" Click="Exit_Click"/>
         </StackPanel>
 
         <!-- Level selector -->
@@ -95,7 +90,84 @@
                 </StackPanel>
             </Border>
         </Popup>
+        <Popup x:Name="CreditsPopup"
+       PlacementTarget="{Binding ElementName=CreditsButton}"
+       Placement="Right"
+       StaysOpen="False"
+       AllowsTransparency="True"
+       PopupAnimation="Fade">
 
+            <Border Background="#261E17"
+            BorderBrush="#C4AD83"
+            BorderThickness="3"
+            CornerRadius="8"
+            Padding="20"
+            Margin="10">
+
+                <StackPanel Width="320">
+
+                    <TextBlock Text="W.P.F."
+                       FontFamily="Georgia"
+                       FontSize="32"
+                       FontWeight="Bold"
+                       Foreground="#FFE2A3"
+                       HorizontalAlignment="Center"
+                       Margin="0,0,0,16"/>
+
+                    <TextBlock Text="Wall Painting Facility"
+                       FontFamily="Georgia"
+                       FontSize="20"
+                       Foreground="#FFE2A3"
+                       HorizontalAlignment="Center"
+                       Margin="0,0,0,16"/>
+
+                    <TextBlock Text="Developers"
+                       FontFamily="Georgia"
+                       FontSize="16"
+                       FontWeight="Bold"
+                       Foreground="#C4AD83"
+                       Margin="0,0,0,4"/>
+
+                    <StackPanel Margin="0,0,0,16">
+
+                        <TextBlock Text="• Patonai Dániel"
+                           FontFamily="Georgia"
+                           FontSize="18"
+                           Foreground="#FFE2A3"
+                           Margin="0,0,0,6"/>   
+
+                        <TextBlock Text="• Rosta Márton"
+                           FontFamily="Georgia"
+                           FontSize="18"
+                           Foreground="#FFE2A3"
+                           Margin="0,0,0,6"/>
+
+                        <TextBlock Text="• Taliszter Kevin"
+                           FontFamily="Georgia"
+                           FontSize="18"
+                           Foreground="#FFE2A3"/>
+                    </StackPanel>
+
+                    <TextBlock Text="Technologies"
+                       FontFamily="Georgia"
+                       FontSize="16"
+                       FontWeight="Bold"
+                       Foreground="#C4AD83"
+                       Margin="0,0,0,4"/>
+
+                    <TextBlock Text="C#, WPF, XAML, JSON levels"
+                       FontFamily="Georgia"
+                       FontSize="16"
+                       Foreground="#FFE2A3"
+                       Margin="0,0,0,16"/>
+
+                    <Button Content="Close"
+                    Height="45"
+                    FontSize="20"
+                    Click="CloseCredits_Click"/>
+                </StackPanel>
+            </Border>
+        </Popup>
         <!-- Top-right -->
         <StackPanel Grid.Column="0"
                     Grid.ColumnSpan="3"

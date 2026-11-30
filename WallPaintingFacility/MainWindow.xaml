@@ -9,7 +9,7 @@
     <Grid>
         <Canvas x:Name="GameCanvas" UseLayoutRounding="True"
         SnapsToDevicePixels="True"
-        RenderOptions.BitmapScalingMode="NearestNeighbor" Visibility="Collapsed"></Canvas>
+        RenderOptions.BitmapScalingMode="NearestNeighbor" Visibility="Collapsed" FocusVisualStyle="{x:Null}" Focusable="True"></Canvas>
         <ContentControl x:Name="MainContent"
                     HorizontalContentAlignment="Stretch"
                     VerticalContentAlignment="Stretch" />

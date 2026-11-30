@@ -268,6 +268,64 @@
             <Setter Property="FontSize" Value="18"/>
             <Setter Property="Padding" Value="10"/>
         </Style>
+        <DataTemplate x:Key="ScoreItemTemplate">
+            <Border Background="#261E17"
+            BorderBrush="#C4AD83"
+            BorderThickness="1"
+            CornerRadius="6"
+            Padding="12,8"
+            Margin="0,0,0,8">
+
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="70"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="90"/>
+                        <ColumnDefinition Width="90"/>
+                        <ColumnDefinition Width="90"/>
+                    </Grid.ColumnDefinitions>
+
+                    <TextBlock Grid.Column="0"
+                       Text="{Binding Id}"
+                       FontFamily="Georgia"
+                       FontSize="18"
+                       Foreground="#BDA98D"
+                       VerticalAlignment="Center"/>
+
+                    <TextBlock Grid.Column="1"
+                       Text="{Binding PlayerName}"
+                       FontFamily="Georgia"
+                       FontSize="18"
+                       FontWeight="Bold"
+                       Foreground="#FFE2A3"
+                       VerticalAlignment="Center"
+                       TextTrimming="CharacterEllipsis"
+                       Margin="0,0,10,0"/>
+
+                    <TextBlock Grid.Column="2"
+                       Text="{Binding Level, StringFormat=Level {0}}"
+                       FontFamily="Georgia"
+                       FontSize="18"
+                       Foreground="#FFF0CE"
+                       VerticalAlignment="Center"/>
+
+                    <TextBlock Grid.Column="3"
+                       Text="{Binding Steps, StringFormat={}{0} steps}"
+                       FontFamily="Georgia"
+                       FontSize="18"
+                       Foreground="#FFF0CE"
+                       VerticalAlignment="Center"/>
+
+                    <TextBlock Grid.Column="4"
+                       Text="{Binding Time, StringFormat={}{0} s}"
+                       FontFamily="Georgia"
+                       FontSize="18"
+                       Foreground="#FFF0CE"
+                       HorizontalAlignment="Right"
+                       VerticalAlignment="Center"/>
+                </Grid>
+            </Border>
+        </DataTemplate>
     </UserControl.Resources>
 
     <Grid>
@@ -282,34 +340,55 @@
         </Grid.RowDefinitions>
 
         <Grid Grid.Row="0"
-              Margin="10,10,10,10">
+        Margin="10,10,10,10">
 
-            <TextBlock Text="Scores"
-                       Style="{StaticResource WesternHeading}"
-                       HorizontalAlignment="Center"/>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
 
-            <TextBox x:Name="PlayerSearch"
-                     Width="260"
-                     Height="40"
-                     HorizontalAlignment="Left"
-                     VerticalAlignment="Center"
-                     TextWrapping="Wrap"
-                     TextChanged="PlayerSearch_TextChanged"
-                     GotFocus="PlayerSearch_GotFocus"
-                     LostFocus="PlayerSearch_LostFocus"/>
+            <Button x:Name="BackButton"
+                    Grid.Column="0"
+                    Content="Back"
+                    Width="120"
+                    Height="40"
+                    VerticalAlignment="Center"
+                    Click="Back_Click"/>
 
-            <ComboBox x:Name="LevelSelect"
-                      Width="160"
-                      Height="40"
-                      HorizontalAlignment="Right"
-                      VerticalAlignment="Center"
-                      Style="{StaticResource WesternComboBox}"
-                      SelectionChanged="LevelSelect_SelectionChanged"/>
+            <TextBlock Grid.Column="1"
+               Text="Scores"
+               Style="{StaticResource WesternHeading}"
+               HorizontalAlignment="Center"
+               VerticalAlignment="Center"/>
+
+            <StackPanel Grid.Column="2"
+                Orientation="Horizontal"
+                VerticalAlignment="Center">
+
+                <TextBox x:Name="PlayerSearch"
+                 Width="220"
+                 Height="40"
+                 VerticalAlignment="Center"
+                 TextWrapping="Wrap"
+                 Margin="0,0,10,0"
+                 TextChanged="PlayerSearch_TextChanged"
+                 GotFocus="PlayerSearch_GotFocus"
+                 LostFocus="PlayerSearch_LostFocus"/>
+
+                <ComboBox x:Name="LevelSelect"
+                  Width="160"
+                  Height="40"
+                  VerticalAlignment="Center"
+                  Style="{StaticResource WesternComboBox}"
+                  SelectionChanged="LevelSelect_SelectionChanged"/>
+            </StackPanel>
         </Grid>
-
         <ListBox x:Name="StatDisplay"
-                 Grid.Row="1"
-                 Margin="10,0,10,10"
-                 Style="{StaticResource WesternListBox}"/>
+         Grid.Row="1"
+         Margin="10,0,10,10"
+         Style="{StaticResource WesternListBox}"
+         ItemTemplate="{StaticResource ScoreItemTemplate}"
+         ScrollViewer.HorizontalScrollBarVisibility="Disabled"/>
     </Grid>
 </UserControl>

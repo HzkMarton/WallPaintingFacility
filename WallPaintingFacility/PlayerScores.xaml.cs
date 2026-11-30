@@ -14,6 +14,7 @@ namespace WallPaintingFacility
     /// </summary>
     public partial class PlayerScores : UserControl
     {
+        public event EventHandler BackRequested;
         private static readonly HttpClient client = new HttpClient();
 
         private List<Score> Scores = new List<Score>();
@@ -31,7 +32,10 @@ namespace WallPaintingFacility
         {
             await LoadScores();
         }
-
+        private void Back_Click(object sender, RoutedEventArgs e)
+        {
+            BackRequested?.Invoke(this, EventArgs.Empty);
+        }
         private async Task LoadScores()
         {
             try
@@ -46,9 +50,7 @@ namespace WallPaintingFacility
 
                 foreach (var item in Scores)
                 {
-                    StatDisplay.Items.Add(
-                        $"{item.Id} | {item.PlayerName} | {item.Level} | {item.Steps} | {item.Time}"
-                    );
+                    StatDisplay.Items.Add(item);
 
                     if (!LevelSelect.Items.Contains(item.Level))
                     {
@@ -76,9 +78,7 @@ namespace WallPaintingFacility
 
                 if (levelMatches && nameMatches)
                 {
-                    StatDisplay.Items.Add(
-                        $"{item.Id} | {item.PlayerName} | {item.Level} | {item.Steps} | {item.Time}"
-                    );
+                    StatDisplay.Items.Add(item);
                 }
             }
         }
@@ -113,9 +113,7 @@ namespace WallPaintingFacility
 
                 if (levelMatches && nameMatches)
                 {
-                    StatDisplay.Items.Add(
-                        $"{item.Id} | {item.PlayerName} | {item.Level} | {item.Steps} | {item.Time}"
-                    );
+                    StatDisplay.Items.Add(item);
                 }
             }
         }
