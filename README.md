@@ -42,6 +42,12 @@ Az alkalmazás a következő fő képernyőket tartalmazza:
 
 ## Technológiai stack
 
+> [!NOTE]
+> - Windows operációs rendszer
+> - Visual Studio vagy más C#/.NET fejlesztőeszköz
+> - .NET SDK 10
+> - A projekt által használt NuGet csomagok, ha szükséges
+
 | Terület | Technológia |
 |---|---|
 | Alkalmazás | C# |
@@ -49,13 +55,6 @@ Az alkalmazás a következő fő képernyőket tartalmazza:
 | Adattárolás | Helyi adatbázis |
 | Pályadefiníciók | JSON |
 | Grafikák | Pixel art sprite-ok |
-
-### Előfeltételek
-> [!NOTE]
-> - Windows operációs rendszer
-> - Visual Studio vagy más C#/.NET fejlesztőeszköz
-> - .NET SDK 10
-> - A projekt által használt NuGet csomagok, ha szükséges
 
 ## Felhasználói fiókok és biztonság
 
