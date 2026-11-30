@@ -23,8 +23,8 @@ A **WallPaintingFacility** egy C# WPF alapú asztali alkalmazás, amely pixel ar
 - A pályák JSON fájlokból töltődnek be
 - A JSON pályafájl képszámokat vagy sprite-azonosítókat tárol
 - A sprite-ok egy másik képfájlból kerülnek kivágásra, majd így töltődnek be a játékba
-- A játék végén a pontszám a helyi adatbázisba mentődik
-- A mentett eredmény legalább a pontszámot, a lépésszámot és az eltelt időt tartalmazza
+- A játék végén az eredmény a helyi adatbázisba mentődik
+- A mentett eredmény a lépésszámot és az eltelt időt tartalmazza
 - Bejelentkezési és regisztrációs rendszer
 - Felhasználói profilkép beállítása és tárolása a helyi adatbázisban
 - Az eredmények pálya szerint szűrhetők
@@ -37,7 +37,7 @@ Az alkalmazás a következő fő képernyőket tartalmazza:
 - **Főmenü** — navigáció
 - **Bejelentkezés / regisztráció** — fiók létrehozása és belépés
 - **Játék / pályaválasztás** — a JSON alapú pályák elérése és indítása
-- **Eredmények és keresés** — pontszámok megjelenítése, szűrése és keresése
+- **Eredmények és keresés** — eredmények megjelenítése, szűrése és keresése
 - **Profil és profilkép kezelése** — felhasználói adatok és profilkép kezelése
 
 ## Technológiai stack
