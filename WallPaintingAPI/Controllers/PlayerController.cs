@@ -19,7 +19,7 @@ namespace WallPaintingAPI.Controllers
             if (string.IsNullOrWhiteSpace(player.Name) ||
                 string.IsNullOrWhiteSpace(player.Password))
             {
-                return BadRequest("Name and password are required.");
+                return BadRequest("Felhaszáló név és jelszó kötelező.");
             }
 
             bool nameExists = await _context.Players
@@ -27,7 +27,7 @@ namespace WallPaintingAPI.Controllers
 
             if (nameExists)
             {
-                return Conflict("This player name is already taken.");
+                return Conflict("Ez a felhasználó név már foglalt.");
             }
 
             _context.Players.Add(player);
@@ -50,7 +50,7 @@ namespace WallPaintingAPI.Controllers
 
             if (player == null)
             {
-                return NotFound("Player not found.");
+                return NotFound("Felhasználó nem található.");
             }
 
             return Ok(new
@@ -121,6 +121,29 @@ namespace WallPaintingAPI.Controllers
             ).ToListAsync();
 
             return Ok(scores);
+        }
+        [HttpPost]
+        public async Task<IActionResult> PostScore([FromBody] Score score)
+        {
+            var newScore = new Score
+            {
+                Player_Id = score.Player_Id,
+                Level = score.Level,
+                Steps = score.Steps,
+                Time = score.Time
+            };
+
+            _context.Scores.Add(newScore);
+            await _context.SaveChangesAsync();
+
+            return Created($"api/score/{newScore.Id}", new
+            {
+                newScore.Id,
+                newScore.Player_Id,
+                newScore.Level,
+                newScore.Steps,
+                newScore.Time
+            });
         }
     }
 }

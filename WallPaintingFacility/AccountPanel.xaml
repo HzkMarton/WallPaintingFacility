@@ -85,7 +85,7 @@
             <Setter Property="Margin" Value="0,0,0,20"/>
         </Style>
 
-        <!-- Shared appearance for username and password inputs -->
+        <!-- Inputs -->
         <Style x:Key="WesternInput" TargetType="Control">
             <Setter Property="Background" Value="#1C1510"/>
             <Setter Property="Foreground" Value="#FFF0CE"/>
@@ -163,6 +163,18 @@
             <EventSetter Event="PasswordChanged"
                  Handler="PasswordInput_PasswordChanged"/>
         </Style>
+        <Style x:Key="ProfileLinkTextBox"
+       TargetType="TextBox"
+       BasedOn="{StaticResource WesternInput}">
+            <Setter Property="CaretBrush" Value="#FFF0CE"/>
+            <Setter Property="SelectionBrush" Value="#805D35"/>
+            <Setter Property="Tag" Value="{x:Null}"/>
+            <Style.Triggers>
+                <Trigger Property="Text" Value="">
+                    <Setter Property="Tag" Value="Profile picture URL"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
     </UserControl.Resources>
     <Grid>
         <Grid.Background>
@@ -233,31 +245,62 @@
                     Click="Login_Click" />
         </StackPanel>
 
-        <!-- SIGN UP FORM -->
         <StackPanel x:Name="SignUpPanel"
-                    Grid.Row="1"
-                    Width="300"
-                    HorizontalAlignment="Center"
-                    VerticalAlignment="Center"
-                    Visibility="Collapsed" Height="350">
+            Grid.Row="1"
+            Width="300"
+            HorizontalAlignment="Center"
+            VerticalAlignment="Center"
+            Visibility="Collapsed">
 
             <TextBlock Text="Sign Up"
-           Style="{StaticResource WesternHeading}"/>
+               Style="{StaticResource WesternHeading}"/>
+
+            <Border Width="75"
+            Height="75"
+            Margin="0,0,0,12"
+            BorderBrush="#C4AD83"
+            BorderThickness="2"
+            CornerRadius="37.5"
+            HorizontalAlignment="Center"
+            Background="#1C1510">
+                <Grid Width="71"
+              Height="71"
+              ClipToBounds="True">
+                    <Grid.Clip>
+                        <EllipseGeometry Center="35.5,35.5"
+                             RadiusX="35.5"
+                             RadiusY="35.5"/>
+                    </Grid.Clip>
+
+                    <Image x:Name="SignUpProfilePreview"
+                           Source="/Assets/Images/defaultProfilePicture.png"
+                           Stretch="UniformToFill"
+                           HorizontalAlignment="Center"
+                           VerticalAlignment="Center"/>
+                </Grid>
+            </Border>
 
             <TextBox x:Name="SignUpNameBox"
-                     Height="40"
-                     FontSize="18"
-                     Margin="0,0,0,12" />
+             Height="40"
+             FontSize="18"
+             Margin="0,0,0,12"/>
 
             <PasswordBox x:Name="SignUpPasswordBox"
-                         Height="40"
-                         FontSize="18"
-                         Margin="0,0,0,20" />
+                 Height="40"
+                 FontSize="18"
+                 Margin="0,0,0,12"/>
+
+            <TextBox x:Name="ProfilePictureLinkBox"
+             Height="40"
+             FontSize="16"
+             Margin="0,0,0,20"
+             Style="{StaticResource ProfileLinkTextBox}"
+             TextChanged="ProfilePictureLinkBox_TextChanged"/>
 
             <Button Content="Sign Up"
-                    Height="50"
-                    FontSize="22"
-                    Click="SignUp_Click" />
+            Height="50"
+            FontSize="22"
+            Click="SignUp_Click"/>
         </StackPanel>
     </Grid>
 </UserControl>
