@@ -7,7 +7,7 @@ namespace WallPaintingFacility
 {
     public partial class MainMenu : UserControl
     {
-        public event EventHandler PlayRequested;
+        public event EventHandler<string> PlayLevelRequested;
         public event EventHandler ExitRequested;
         public event EventHandler AccountRequested;
         public event EventHandler SignOutRequested;
@@ -45,29 +45,40 @@ namespace WallPaintingFacility
                 AccountButton.Content = "Login";
                 SignOutButton.Visibility = Visibility.Collapsed;
 
-                ProfileImage.Source = new BitmapImage(new Uri("Assets/Images/defaultPFP.png", UriKind.Relative));
+                ProfileImage.Source = new BitmapImage(
+                    new Uri("Assets/Images/defaultProfilePicture.png", UriKind.Relative));
             }
         }
 
         private void LoadProfilePicture(string url)
         {
-
             if (string.IsNullOrWhiteSpace(url))
                 return;
 
             try
             {
-                ProfileImage.Source = new BitmapImage(new Uri(url, UriKind.Absolute));
+                ProfileImage.Source = new BitmapImage(new Uri(url, UriKind.RelativeOrAbsolute));
             }
             catch
             {
-                ProfileImage.Source = new BitmapImage(new Uri("Assets/Images/defaultPFP.png", UriKind.Relative));
+                ProfileImage.Source = new BitmapImage(
+                    new Uri("Assets/Images/defaultProfilePicture.png", UriKind.Relative));
             }
         }
 
         private void Play_Click(object sender, RoutedEventArgs e)
         {
-            PlayRequested?.Invoke(this, EventArgs.Empty);
+            LevelPopup.IsOpen = true;
+        }
+
+        private void Level_Click(object sender, RoutedEventArgs e)
+        {
+            if (sender is Button button &&
+                button.Tag is string levelFile)
+            {
+                LevelPopup.IsOpen = false;
+                PlayLevelRequested?.Invoke(this, levelFile);
+            }
         }
 
         private void Exit_Click(object sender, RoutedEventArgs e)
@@ -88,6 +99,7 @@ namespace WallPaintingFacility
             PlayerSession.SignOut();
             SignOutRequested?.Invoke(this, EventArgs.Empty);
         }
+
         private void Scores_Click(object sender, RoutedEventArgs e)
         {
             ScoresRequested?.Invoke(this, EventArgs.Empty);

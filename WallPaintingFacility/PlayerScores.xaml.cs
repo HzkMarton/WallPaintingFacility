@@ -22,6 +22,7 @@ namespace WallPaintingFacility
             InitializeComponent();
             LevelSelect.Items.Add("All");
             LevelSelect.SelectedItem = "All";
+            PlayerSearch.Text = "Player search";
             Loaded += PlayerScores_Loaded;
         }
 
@@ -89,17 +90,6 @@ namespace WallPaintingFacility
             if (PlayerSearch.Text == string.Empty)
             {
                 PlayerSearch.Text = "Player search";
-                foreach (var item in Scores)
-                {
-                    bool levelMatches = LevelSelect.SelectedItem.ToString() == "All"
-                                    || Convert.ToString(item.Level) == LevelSelect.SelectedItem.ToString();
-                    if (levelMatches)
-                    {
-                        StatDisplay.Items.Add(
-                            $"{item.Id} | {item.PlayerName} | {item.Level} | {item.Steps} | {item.Time}"
-                        );
-                    }
-                }
             }
         }
 
